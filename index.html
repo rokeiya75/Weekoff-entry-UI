@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Work Calendar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" type="text/css" href="style.css" />
+  </head>
+
+  <body class="bg-gray-100 p-4 sm:p-6">
+    <div class="max-w-6xl mx-auto bg-white rounded-lg shadow-md p-4 sm:p-6">
+      <div class="flex justify-between items-center mb-4 calendar-header">
+        <h2 class="text-lg sm:text-xl font-semibold">Add Work Calendar</h2>
+      </div>
+
+      <div class="flex items-center gap-2 mb-5">
+        <input
+          type="checkbox"
+          id="halfWorking"
+          class="custom-checkbox"
+          checked="false"
+        />
+        <label for="halfWorking" class="text-gray-800 text-sm">
+          Half working day & half weekend
+        </label>
+      </div>
+
+      <div class="bg-gray-50 p-2 sm:p-3 rounded-lg border overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm min-w-max">
+          <thead class="table-header">
+            <tr class="text-gray-600 text-center">
+              <th class="py-2 w-24 sm:w-32"></th>
+              <th class="px-1 sm:px-2">All</th>
+              <th class="px-1 sm:px-2">1st</th>
+              <th class="px-1 sm:px-2">2nd</th>
+              <th class="px-1 sm:px-2">3rd</th>
+              <th class="px-1 sm:px-2">4th</th>
+              <th class="px-1 sm:px-2">5th</th>
+            </tr>
+          </thead>
+
+          <tbody id="calendar-body">
+            <!-- Table rows -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flex flex-col sm:flex-row justify-start gap-3 mt-8">
+        <button class="btn-primary order-2 sm:order-1">
+          <i class="fas fa-save mr-2"></i>Save Calendar
+        </button>
+        <button class="btn-secondary order-1 sm:order-2">
+          <i class="fas fa-times mr-2"></i>Cancel
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const days = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ];
+
+      const tbody = document.getElementById("calendar-body");
+
+      days.forEach((day) => {
+        const tr = document.createElement("tr");
+        tr.className = "border-b";
+
+        const shortDay = day.substring(0, 3);
+        tr.innerHTML += `
+            <td class="py-2 sm:py-3 font-medium text-gray-800">
+                <span class="hidden sm:inline">${day}</span>
+                <span class="sm:hidden">${shortDay}</span>
+            </td>
+        `;
+
+        for (let i = 0; i < 6; i++) {
+          tr.innerHTML += `
+                <td class="py-1 sm:py-2">
+                    <div class="flex items-center gap-1 sm:gap-2 justify-center">
+                        <input type="checkbox" class="w-5 h-5 dayCheck custom-checkbox">
+                        <select class="border px-1 sm:px-2 py-1 rounded-md text-xs sm:text-sm workType hidden">
+                            <option value="full">Full Day</option>
+                            <option value="1st">1st Half</option>
+                            <option value="2nd">2nd Half</option>
+                        </select>
+                    </div>
+                </td>
+            `;
+        }
+
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("halfWorking").checked = false;
+      const halfWorkingCheckbox = document.getElementById("halfWorking");
+      const allDropdowns = document.querySelectorAll(".workType");
+
+      halfWorkingCheckbox.addEventListener("change", () => {
+        if (halfWorkingCheckbox.checked) {
+          allDropdowns.forEach((d) => d.classList.remove("hidden"));
+        } else {
+          allDropdowns.forEach((d) => d.classList.add("hidden"));
+        }
+      });
+    </script>
+  </body>
+</html>
